@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUSKBREW — Premium Cold Brew Coffee</title>
+<meta name="description" content="DUSKBREW is a premium cold brew coffee concept. Three flavours: Night Roast, Cold Cream and Caramel Dusk. Slow-steeped, small-batch, served ice cold.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#070b16; --bg2:#0d1526; --ink:#eef2ff; --muted:#9aa7c7;
+    --accent:#5b8cff; --accent2:#9db9ff; --card:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.14); --btn-ink:#ffffff;
+  }
+  body[data-flavour="cream"]{
+    --bg:#f6efe3; --bg2:#efe3cf; --ink:#2b2118; --muted:#7a6a55;
+    --accent:#b98a4a; --accent2:#e3c188; --card:rgba(60,40,15,.06);
+    --line:rgba(60,40,15,.16); --btn-ink:#ffffff;
+  }
+  body[data-flavour="caramel"]{
+    --bg:#1d1108; --bg2:#2e1c0d; --ink:#fdf3e3; --muted:#c9a97e;
+    --accent:#e09a3e; --accent2:#ffc978; --card:rgba(255,255,255,.06);
+    --line:rgba(255,220,170,.18); --btn-ink:#241304;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:radial-gradient(1100px 600px at 85% -10%,var(--bg2),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));
+    color:var(--ink); min-height:100vh; transition:background .6s ease,color .6s ease;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:20px clamp(18px,5vw,56px); position:relative; z-index:5; flex-wrap:wrap;
+  }
+  .logo{font-weight:900;letter-spacing:.28em;font-size:20px}
+  .logo span{color:var(--accent)}
+  .navlinks{display:flex;gap:clamp(14px,3vw,34px);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,60px);
+    align-items:center;padding:clamp(10px,3vh,30px) clamp(18px,5vw,56px) 30px;
+    max-width:1280px;margin:0 auto;position:relative;
+  }
+  .kicker{letter-spacing:.34em;font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px}
+  h1{font-size:clamp(44px,7.5vw,88px);line-height:.98;font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+  h1 .thin{display:block;font-weight:300;color:var(--accent2)}
+  .desc{margin:22px 0 28px;font-size:clamp(15px,1.6vw,18px);line-height:1.65;color:var(--muted);max-width:480px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.06em;font-size:14px;text-transform:uppercase;border:1px solid var(--line);display:inline-block;transition:transform .2s ease,box-shadow .2s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:var(--btn-ink);border:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .notes{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;letter-spacing:.05em;color:var(--muted)}
+  /* product visual */
+  .visual{position:relative;display:flex;justify-content:center}
+  .halo{position:absolute;width:min(430px,80vw);height:min(430px,80vw);border-radius:50%;
+    background:radial-gradient(circle,var(--accent) 0%,transparent 65%);opacity:.28;filter:blur(28px);top:50%;left:50%;transform:translate(-50%,-50%)}
+  .shot{
+    position:relative;width:min(340px,72vw);aspect-ratio:2/3;object-fit:cover;
+    border-radius:170px 170px 28px 28px;border:1px solid var(--line);
+    box-shadow:0 40px 80px rgba(0,0,0,.5);transition:opacity .35s ease,transform .35s ease;
+  }
+  .shot.swap{opacity:0;transform:translateY(14px) scale(.985)}
+  .float{position:absolute;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px);
+    padding:9px 15px;border-radius:999px;color:var(--ink);animation:bob 5s ease-in-out infinite;white-space:nowrap}
+  .float.f1{top:12%;left:-4%}
+  .float.f2{bottom:20%;right:-3%;animation-delay:1.4s}
+  .float.f3{bottom:-14px;left:12%;animation-delay:2.6s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  /* ---------- SWITCHER ---------- */
+  .switcher{max-width:1280px;margin:6px auto 0;padding:0 clamp(18px,5vw,56px);
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .arrow:hover{background:var(--accent);color:var(--btn-ink)}
+  .dots{display:flex;gap:10px;flex-wrap:wrap}
+  .dot{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:all .25s}
+  .dot.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .counter{margin-left:auto;font-size:13px;letter-spacing:.2em;color:var(--muted)}
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1280px;margin:0 auto;padding:64px clamp(18px,5vw,56px) 10px}
+  .sec-title{font-size:clamp(26px,3.4vw,38px);font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+  .sec-sub{color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s ease}
+  .card:hover{transform:translateY(-5px)}
+  .card img{width:100%;height:230px;object-fit:cover;display:block}
+  .card .body{padding:20px}
+  .card h3{font-size:18px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14px;line-height:1.55;min-height:44px}
+  .price{margin-top:14px;display:flex;align-items:center;justify-content:space-between}
+  .price b{font-size:19px;color:var(--accent2)}
+  .mini{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;cursor:pointer;background:transparent;color:var(--ink)}
+  .mini:hover{background:var(--accent);color:var(--btn-ink);border-color:transparent}
+  .story p{color:var(--muted);line-height:1.75;font-size:16.5px;max-width:760px}
+  .story p + p{margin-top:14px}
+  footer{margin-top:70px;border-top:1px solid var(--line);padding:28px clamp(18px,5vw,56px);
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+  footer a{color:var(--accent2);font-weight:700}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;text-align:left}
+    .grid{grid-template-columns:1fr}
+    .counter{margin-left:0}
+    .float.f1{left:0}.float.f2{right:0}
+  }
+</style>
+</head>
+<body data-flavour="night">
+
+<nav>
+  <a class="logo" href="#top">DUSK<span>BREW</span></a>
+  <div class="navlinks">
+    <a href="#top">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#story">Our Story</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO / FLAVOUR SWITCHER -->
+  <div class="hero">
+    <div>
+      <div class="kicker" id="kicker">Cold Brew · 01 — The Original</div>
+      <h1><span id="h1a">Night</span><span class="thin" id="h1b">Roast</span></h1>
+      <p class="desc" id="desc">Our darkest pour. Slow-steeped for a deep, bold body with notes of dark cocoa and toasted nuts — smooth over ice, never bitter, never rushed.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#shop">Shop Now</a>
+        <a class="btn btn-ghost" href="#story">Learn More</a>
+      </div>
+      <div class="notes" id="notes">
+        <span class="chip">Dark cocoa</span><span class="chip">Toasted nuts</span><span class="chip">Low acidity</span>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="halo"></div>
+      <img class="shot" id="shot" src="https://images.pexels.com/photos/37417627/pexels-photo-37417627.jpeg?auto=compress&cs=tinysrgb&w=900" alt="DUSKBREW Night Roast — iced cold brew in a tall glass against a dark backdrop, with ice cubes and coffee beans">
+      <div class="float f1" id="float1">Ice Cold</div>
+      <div class="float f2" id="float2">Coffee Beans</div>
+      <div class="float f3" id="float3">Slow-Steeped</div>
+    </div>
+  </div>
+
+  <!-- SWITCHER CONTROLS -->
+  <div class="switcher" role="group" aria-label="Flavour switcher">
+    <button class="arrow" id="prev" aria-label="Previous flavour">&#8592;</button>
+    <div class="dots" id="dots">
+      <button class="dot active" data-go="0">Night Roast</button>
+      <button class="dot" data-go="1">Cold Cream</button>
+      <button class="dot" data-go="2">Caramel Dusk</button>
+    </div>
+    <button class="arrow" id="next" aria-label="Next flavour">&#8594;</button>
+    <div class="counter"><span id="cur">01</span> / 03</div>
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="sec-title">The Line-Up</div>
+    <p class="sec-sub">Three flavours, one ritual. Every DUSKBREW is steeped low and slow, then poured over ice. Pick your hour of the evening.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="https://images.pexels.com/photos/37417627/pexels-photo-37417627.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Night Roast cold brew in a tall glass on a dark background">
+        <div class="body">
+          <h3>Night Roast</h3>
+          <p>Dark and bold. Deep cocoa, toasted nuts and a clean, low-acid finish.</p>
+          <div class="price"><b>Rs 650</b><button class="mini" data-go="0">View</button></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.pexels.com/photos/6328975/pexels-photo-6328975.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cold Cream cold brew with fresh cream swirling into the glass">
+        <div class="body">
+          <h3>Cold Cream</h3>
+          <p>Silky and soft. Vanilla-kissed cream folded through a gentle cold brew.</p>
+          <div class="price"><b>Rs 750</b><button class="mini" data-go="1">View</button></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.pexels.com/photos/11256664/pexels-photo-11256664.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Caramel Dusk cold brew in a crystal glass on a wooden board with coffee beans">
+        <div class="body">
+          <h3>Caramel Dusk</h3>
+          <p>Warm and golden. Slow caramel sweetness over a smooth, mellow brew.</p>
+          <div class="price"><b>Rs 750</b><button class="mini" data-go="2">View</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="story">
+    <div class="sec-title">Our Story</div>
+    <p>DUSKBREW began with a simple frustration: most iced coffee tastes like it was made in a hurry. Brewed hot, chilled fast, and sweetened to hide it. We wanted the opposite — a coffee built for the cold from the very first step.</p>
+    <p>So every DUSKBREW flavour starts as whole beans steeped slowly in cold water, given the time to turn smooth instead of sharp. Night Roast goes darkest. Cold Cream softens the pour with vanilla cream. Caramel Dusk finishes the day in gold. No shortcuts, no noise — just cold brew, done properly, for the hours when the light goes down and the good ideas show up.</p>
+  </section>
+</main>
+
+<footer id="contact">
+  <div>Built by Salman Khan · Peshawar, Pakistan</div>
+  <div><a href="https://salmankhanllc.github.io/salman-khan-portfolio/">View my portfolio</a> · DUSKBREW — a concept brand site · Photos: Pexels</div>
+</footer>
+
+<script>
+  var flavours = [
+    {
+      key: "night",
+      kicker: "Cold Brew · 01 — The Original",
+      a: "Night", b: "Roast",
+      desc: "Our darkest pour. Slow-steeped for a deep, bold body with notes of dark cocoa and toasted nuts — smooth over ice, never bitter, never rushed.",
+      img: "https://images.pexels.com/photos/37417627/pexels-photo-37417627.jpeg?auto=compress&cs=tinysrgb&w=900",
+      alt: "DUSKBREW Night Roast — iced cold brew in a tall glass against a dark backdrop, with ice cubes and coffee beans",
+      notes: ["Dark cocoa", "Toasted nuts", "Low acidity"],
+      floats: ["Ice Cold", "Coffee Beans", "Slow-Steeped"]
+    },
+    {
+      key: "cream",
+      kicker: "Cold Brew · 02 — The Soft One",
+      a: "Cold", b: "Cream",
+      desc: "Silky vanilla cream folded through a gentle cold brew. Light, smooth and quietly sweet — the flavour that pours like a cloud and lands like a dessert.",
+      img: "https://images.pexels.com/photos/6328975/pexels-photo-6328975.jpeg?auto=compress&cs=tinysrgb&w=900",
+      alt: "DUSKBREW Cold Cream — cold brew with fresh cream swirling into a glass of ice",
+      notes: ["Vanilla cream", "Silky texture", "Gently sweet"],
+      floats: ["Vanilla", "Fresh Cream", "Ice Cold"]
+    },
+    {
+      key: "caramel",
+      kicker: "Cold Brew · 03 — The Golden Hour",
+      a: "Caramel", b: "Dusk",
+      desc: "Golden caramel melted into a smooth, mellow brew. Warm brown sugar depth with a buttery finish — the last light of the day, poured over ice.",
+      img: "https://images.pexels.com/photos/11256664/pexels-photo-11256664.jpeg?auto=compress&cs=tinysrgb&w=900",
+      alt: "DUSKBREW Caramel Dusk — golden layered cold brew in a crystal glass on a wooden board with coffee beans",
+      notes: ["Golden caramel", "Brown sugar", "Buttery finish"],
+      floats: ["Caramel", "Coffee Beans", "Golden Hour"]
+    }
+  ];
+  var i = 0;
+  var shot = document.getElementById("shot");
+  function render(n) {
+    i = (n + flavours.length) % flavours.length;
+    var f = flavours[i];
+    shot.classList.add("swap");
+    setTimeout(function () {
+      document.body.setAttribute("data-flavour", f.key);
+      document.getElementById("kicker").textContent = f.kicker;
+      document.getElementById("h1a").textContent = f.a;
+      document.getElementById("h1b").textContent = f.b;
+      document.getElementById("desc").textContent = f.desc;
+      shot.src = f.img; shot.alt = f.alt;
+      document.getElementById("notes").innerHTML =
+        f.notes.map(function (x) { return '<span class="chip">' + x + "</span>"; }).join("");
+      document.getElementById("float1").textContent = f.floats[0];
+      document.getElementById("float2").textContent = f.floats[1];
+      document.getElementById("float3").textContent = f.floats[2];
+      document.getElementById("cur").textContent = "0" + (i + 1);
+      var dots = document.querySelectorAll(".dot");
+      for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("active", d === i);
+      shot.classList.remove("swap");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 180);
+  }
+  document.getElementById("next").addEventListener("click", function () { render(i + 1); });
+  document.getElementById("prev").addEventListener("click", function () { render(i - 1); });
+  document.querySelectorAll("[data-go]").forEach(function (el) {
+    el.addEventListener("click", function () { render(parseInt(el.getAttribute("data-go"), 10)); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") render(i + 1);
+    if (e.key === "ArrowLeft") render(i - 1);
+  });
+</script>
+</body>
+</html>
